@@ -134,7 +134,7 @@ void main() {
       var cacheManager = TestCacheManager(config, store: store);
 
       // ignore: deprecated_member_use_from_same_package
-      var fileStream = cacheManager.getFile(fileUrl);
+      var fileStream = cacheManager.getFileStream(fileUrl);
       expect(fileStream, emits(fileInfo));
       config.verifyNoDownloadCall();
     });
@@ -159,7 +159,7 @@ void main() {
           store: store, webHelper: webHelper);
 
       // ignore: deprecated_member_use_from_same_package
-      var fileStream = cacheManager.getFile(fileUrl);
+      var fileStream = cacheManager.getFileStream(fileUrl);
       await expectLater(fileStream, emitsInOrder([cachedInfo, downloadedInfo]));
 
       verify(webHelper.downloadFile(any, key: anyNamed('key'))).called(1);
@@ -187,7 +187,7 @@ void main() {
       );
 
       // ignore: deprecated_member_use_from_same_package
-      var fileStream = cacheManager.getFile(fileUrl);
+      var fileStream = cacheManager.getFileStream(fileUrl);
       await expectLater(fileStream, emitsInOrder([fileInfo]));
       verify(webHelper.downloadFile(any, key: anyNamed('key'))).called(1);
     });
@@ -211,7 +211,7 @@ void main() {
       );
 
       // ignore: deprecated_member_use_from_same_package
-      var fileStream = cacheManager.getFile(fileUrl);
+      var fileStream = cacheManager.getFileStream(fileUrl);
       await expectLater(fileStream, emitsError(error));
       verify(webHelper.downloadFile(any, key: anyNamed('key'))).called(1);
     });
@@ -245,7 +245,7 @@ void main() {
       );
 
       // ignore: deprecated_member_use_from_same_package
-      var fileStream = cacheManager.getFile(fileUrl);
+      var fileStream = cacheManager.getFileStream(fileUrl);
       await expectLater(
           fileStream, emitsInOrder([cachedInfo, emitsError(error)]));
       verify(webHelper.downloadFile(any, key: anyNamed('key'))).called(1);
@@ -266,7 +266,7 @@ void main() {
       var cacheManager = TestCacheManager(config);
 
       // ignore: deprecated_member_use_from_same_package
-      await cacheManager.getFile(fileUrl, key: fileKey).toList();
+      await cacheManager.getFileStream(fileUrl, key: fileKey).toList();
       config.verifyNoDownloadCall();
     });
 
@@ -282,7 +282,7 @@ void main() {
 
       var cacheManager = TestCacheManager(config);
       // ignore: deprecated_member_use_from_same_package
-      await cacheManager.getFile(fileUrl, key: fileKey).toList();
+      await cacheManager.getFileStream(fileUrl, key: fileKey).toList();
 
       config.verifyDownloadCall(1);
     });
@@ -300,7 +300,7 @@ void main() {
       var cacheManager = TestCacheManager(config);
 
       // ignore: deprecated_member_use_from_same_package
-      await cacheManager.getFile(fileUrl, key: fileKey).toList();
+      await cacheManager.getFileStream(fileUrl, key: fileKey).toList();
       config.verifyDownloadCall(1);
     });
   });
