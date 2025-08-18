@@ -12,6 +12,15 @@ class CacheStore {
 
   final _futureCache = <String, Future<CacheObject?>>{};
   final _memCache = <String, CacheObject>{};
+  Future<Set<String>> get keys async {
+    final provider = await _cacheInfoRepository;
+    final objects = await provider.getAllObjects();
+    return {
+      ...objects.map((e) => e.key).nonNulls,
+      ..._futureCache.keys.nonNulls,
+      ..._memCache.keys.nonNulls,
+    };
+  }
 
   FileSystem fileSystem;
 
